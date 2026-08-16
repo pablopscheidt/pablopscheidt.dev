@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pablo Pscheidt — Portfolio
 
-## Getting Started
+Personal site of [Pablo Boing Pscheidt](https://pablopscheidt.dev), Full Stack Software Engineer with strong Frontend expertise.
 
-First, run the development server:
+The site is a dark, editorial portfolio: selected work, experience, and case studies. It is not a résumé pasted onto a template.
+
+## Stack
+
+- Next.js (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+- Motion (targeted animation only)
+- Lucide icons
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Purpose              |
+| --------------- | -------------------- |
+| `npm run dev`   | Development server   |
+| `npm run build` | Production build     |
+| `npm run start` | Serve the production build |
+| `npm run lint`  | ESLint               |
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+Content lives in `src/data`. Presentation lives in `src/components`. Routes live in `src/app`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/
+  app/            routes, metadata, sitemap, robots, Open Graph
+  components/     layout, sections, project UI, primitives
+  data/           projects, experience, skills, nav
+  lib/            site config, metadata, class helper
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Case studies are static pages generated from `src/data/projects.ts`:
 
-## Deploy on Vercel
+- `/work/connect-auto`
+- `/work/magazord`
+- `/work/maxbot`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`src/data/notes.ts` is ready for a future `/notes` section. It stays unpublished until there is a real article.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Resume
+
+The header Resume link opens [`/resume.pdf`](/resume.pdf), served from `public/resume.pdf`.
+
+## Decisions
+
+- Server Components by default. Client Components only for the header, hero entrance, and viewport reveals.
+- Project visuals are abstract React compositions, not fake screenshots. Swap them for real captures later.
+- No component library, no smooth-scroll library, no extra animation runtime. Native scroll, CSS hover, Motion where motion is the point.
+- Copy stays in English in the data layer so a Portuguese version can be added later without rewriting the UI.
+
+## Deploy
+
+The app is a standard Next.js site. [Vercel](https://vercel.com) is the straightforward path; any Node host that runs `npm run build` and `npm run start` also works.
+
+Set the production domain to `https://pablopscheidt.dev` — that URL is used for canonical links, sitemap, and Open Graph.
